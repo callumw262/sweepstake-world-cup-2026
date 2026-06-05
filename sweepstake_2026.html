@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>World Cup 2026 Sweepstake</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g1:#043d20;--g2:#075c30;--g3:#0d8a48;
+  --gold:#f2c438;--gold2:#a8840a;
+}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--g1);
+  color:#fff;
+  min-height:100vh;
+  min-height:100dvh;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 80px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 80px);
+}
+
+/* ── PAGES ── */
+.page{display:none;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ══════════════════════════════
+   SETUP PAGE
+══════════════════════════════ */
+#pg-setup{
+  min-height:100vh;min-height:100dvh;
+  display:none;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:1.4rem;padding:2rem 1.2rem;
+}
+#pg-setup.active{display:flex}
+
+.logo{text-align:center}
+.logo-badge{
+  display:inline-block;background:var(--gold);color:var(--g1);
+  font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  padding:3px 14px;border-radius:99px;margin-bottom:.5rem;
+}
+.logo h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.2rem,12vw,6rem);
+  color:var(--gold);line-height:.88;letter-spacing:2px;
+  text-shadow:3px 3px 0 rgba(0,0,0,.4);
+}
+.logo p{color:rgba(255,255,255,.5);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-top:.4rem}
+.seed-line{font-size:.68rem;color:rgba(255,255,255,.25);margin-top:.3rem}
+
+.names-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;width:100%;max-width:680px;
+}
+@media(max-width:520px){
+  .names-grid{grid-template-columns:repeat(2,1fr)}
+}
+.name-field{display:flex;flex-direction:column;gap:4px}
+.name-field label{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase}
+.name-field input{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:15px;padding:9px 11px;outline:none;transition:border-color .2s;width:100%;
+  -webkit-appearance:none;
+}
+.name-field input::placeholder{color:rgba(255,255,255,.25)}
+.name-field input:focus{border-color:var(--gold)}
+
+.btn-gold{
+  font-family:'Bebas Neue',sans-serif;letter-spacing:1.5px;
+  background:var(--gold);color:var(--g1);font-size:1.25rem;
+  padding:13px 44px;border:none;border-radius:10px;cursor:pointer;
+  box-shadow:0 5px 0 var(--gold2);transition:all .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-gold:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold2)}
+
+/* ══════════════════════════════
+   DRAW PAGE — DESKTOP (side by side)
+══════════════════════════════ */
+#pg-draw{display:none}
+#pg-draw.active{display:flex;flex-direction:row;align-items:stretch;height:100vh;height:100dvh;overflow:hidden}
+
+.draw-left{
+  flex:0 0 300px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.75rem;padding:.9rem .8rem;
+  border-right:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.draw-right{
+  flex:1;display:flex;flex-direction:column;
+  padding:.6rem;overflow:hidden;
+}
+
+/* ── shared left-panel pieces ── */
+.progress-info{font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.progress-bar-wrap{width:100%;height:3px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;background:var(--gold);border-radius:99px;transition:width .4s ease}
+
+.team-showcase{
+  text-align:center;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  padding:.85rem 1rem;width:100%;
+}
+.showcase-flag{font-size:2.8rem;line-height:1;display:block;margin-bottom:.25rem}
+.showcase-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;letter-spacing:1px;line-height:1}
+.showcase-odds{font-size:.7rem;color:var(--gold);margin-top:.3rem;font-weight:600}
+.showcase-next{font-size:.64rem;color:rgba(255,255,255,.28);margin-top:.2rem}
+
+.wheel-wrap{position:relative;flex-shrink:0}
+.wheel-pointer{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:8px solid transparent;border-right:8px solid transparent;
+  border-top:18px solid var(--gold);
+  z-index:10;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
+}
+#wheel-canvas{border-radius:50%;display:block;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.5)}
+.landing-flash{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  opacity:0;background:radial-gradient(circle,rgba(242,196,56,.45) 0%,transparent 70%);
+  transition:opacity .1s;
+}
+.landing-flash.go{opacity:1}
+
+.spin-btn{
+  background:var(--gold);color:var(--g1);
+  font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:1.5px;
+  border:none;border-radius:10px;padding:9px 0;cursor:pointer;
+  box-shadow:0 4px 0 var(--gold2);transition:all .15s;width:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+.spin-btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold2)}
+.spin-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--gold2)}
+
+.auto-row{display:flex;align-items:center;gap:7px;font-size:.7rem;color:rgba(255,255,255,.4);width:100%}
+.auto-row input[type=checkbox]{accent-color:var(--gold);width:14px;height:14px;cursor:pointer;flex-shrink:0}
+.auto-row label{cursor:pointer}
+.seed-label{margin-left:auto;font-size:.62rem;color:rgba(255,255,255,.2)}
+
+/* right panel */
+.cols-header{font-size:.6rem;color:rgba(255,255,255,.28);letter-spacing:.1em;text-transform:uppercase;text-align:center;margin-bottom:.35rem;flex-shrink:0}
+.players-cols{display:grid;gap:5px;flex:1;overflow:hidden}
+.player-col{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:9px;padding:5px;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.player-col.winner{border-color:var(--gold);background:rgba(242,196,56,.07);animation:wpulse .5s ease}
+@keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(242,196,56,.6)}100%{box-shadow:0 0 0 12px rgba(242,196,56,0)}}
+.col-name{font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:1px;text-align:center;margin-bottom:2px;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:2px;flex-shrink:0}
+.col-teams{flex:1;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.col-team{
+  background:rgba(255,255,255,.09);border-radius:4px;font-size:10px;padding:2px 4px;
+  display:flex;align-items:center;gap:3px;
+  animation:tdrop .35s cubic-bezier(.23,1,.32,1);
+  white-space:nowrap;overflow:hidden;
+}
+@keyframes tdrop{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}
+.col-team-flag{font-size:11px;flex-shrink:0}
+.col-team-name{overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.85);flex:1}
+.col-prob{font-size:8px;color:rgba(255,255,255,.28);text-align:right;margin-top:1px;flex-shrink:0;font-weight:600}
+.col-prob span{color:var(--gold)}
+.odds-bar{width:100%;height:2px;border-radius:1px;margin-top:2px;background:rgba(255,255,255,.08);overflow:hidden;flex-shrink:0}
+.odds-bar-fill{height:100%;border-radius:1px;transition:width .5s ease}
+
+/* ══════════════════════════════
+   DRAW PAGE — MOBILE (stacked)
+══════════════════════════════ */
+@media(max-width:700px){
+  #pg-draw.active{
+    flex-direction:column;
+    height:auto;overflow:visible;
+  }
+  .draw-left{
+    flex:0 0 auto;width:100%;
+    border-right:none;border-bottom:1px solid rgba(255,255,255,.08);
+    padding:.75rem;gap:.6rem;
+    /* two-col layout inside left panel on mobile */
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+    align-items:center;
+  }
+  /* progress bar spans full width */
+  .mob-full{grid-column:1/-1}
+
+  .team-showcase{padding:.7rem .8rem}
+  .showcase-flag{font-size:2.2rem}
+  .showcase-name{font-size:1.2rem}
+
+  .draw-right{
+    flex:1;padding:.6rem;overflow:visible;
+    /* let it scroll naturally */
+  }
+  .players-cols{
+    /* 2x4 grid on mobile, fixed height rows */
+    grid-template-columns:1fr 1fr !important;
+    overflow:visible;
+  }
+  .player-col{
+    /* fixed height so all 6 teams fit */
+    min-height:160px;
+    overflow:hidden;
+  }
+  .col-team{font-size:9.5px}
+  .col-name{font-size:.75rem}
+}
+
+/* ══════════════════════════════
+   DONE PAGE
+══════════════════════════════ */
+#pg-done{
+  display:none;min-height:100vh;min-height:100dvh;
+  flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:2rem 1rem 3rem;gap:1rem;
+}
+#pg-done.active{display:flex}
+#pg-done h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,8vw,3.5rem);color:var(--gold);letter-spacing:2px;text-align:center}
+#pg-done .sub{color:rgba(255,255,255,.5);font-size:.85rem;text-align:center}
+.results-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;width:100%;max-width:740px;
+}
+@media(max-width:600px){
+  .results-grid{grid-template-columns:repeat(2,1fr)}
+}
+.result-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:10px;
+}
+.result-card-name{
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px;
+  margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:3px;
+}
+.result-team{font-size:11px;color:rgba(255,255,255,.8);display:flex;gap:5px;padding:1px 0}
+.result-odds{font-size:10px;color:rgba(255,255,255,.35);padding-top:4px;border-top:1px solid rgba(255,255,255,.07);margin-top:3px}
+.btn-ghost2{
+  background:transparent;border:1px solid rgba(255,255,255,.25);
+  color:rgba(255,255,255,.6);font-family:'DM Sans',sans-serif;
+  font-size:.85rem;padding:10px 24px;border-radius:8px;cursor:pointer;
+  transition:all .2s;-webkit-tap-highlight-color:transparent;
+}
+.btn-ghost2:active{color:#fff;border-color:rgba(255,255,255,.5)}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- ══ SETUP ══ -->
+<div class="page active" id="pg-setup">
+  <div class="logo">
+    <div class="logo-badge">FIFA World Cup 2026</div>
+    <h1>Sweepstake<br>Draw</h1>
+    <p>48 teams · 8 players · 6 each</p>
+    <div class="seed-line" id="seed-display"></div>
+  </div>
+  <div class="names-grid" id="names-grid"></div>
+  <button class="btn-gold" onclick="startDraw()">Start the Draw 🎲</button>
+</div>
+
+<!-- ══ DRAW ══ -->
+<div class="page" id="pg-draw">
+
+  <div class="draw-left">
+    <!-- progress: spans full width on mobile -->
+    <div class="mob-full progress-info"><span id="prog-text">Team 1 of 48</span></div>
+    <div class="mob-full progress-bar-wrap"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
+
+    <!-- team showcase -->
+    <div class="team-showcase">
+      <span class="showcase-flag" id="sc-flag">🌍</span>
+      <div class="showcase-name" id="sc-name">Ready</div>
+      <div class="showcase-odds" id="sc-odds"></div>
+      <div class="showcase-next" id="sc-next"></div>
+    </div>
+
+    <!-- wheel -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:.55rem">
+      <div class="wheel-wrap" id="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheel-canvas"></canvas>
+        <div class="landing-flash" id="landing-flash"></div>
+      </div>
+      <button class="spin-btn" id="spin-btn" onclick="handleSpin()">Spin the Wheel</button>
+      <div class="auto-row">
+        <input type="checkbox" id="auto-spin">
+        <label for="auto-spin">Auto-spin</label>
+        <span class="seed-label" id="seed-label"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="draw-right">
+    <div class="cols-header">Player draws</div>
+    <div class="players-cols" id="players-cols"></div>
+  </div>
+</div>
+
+<!-- ══ DONE ══ -->
+<div class="page" id="pg-done">
+  <h2>🏆 Draw Complete!</h2>
+  <p class="sub">All 48 teams assigned. Good luck everyone!</p>
+  <div class="results-grid" id="results-grid"></div>
+  <button class="btn-ghost2" onclick="location.reload()">New Draw</button>
+</div>
+
+<script>
+const ALL_TEAMS = [
+  {n:"Algeria",        f:"🇩🇿", p:0.30},
+  {n:"Argentina",      f:"🇦🇷", p:12.5},
+  {n:"Australia",      f:"🇦🇺", p:0.50},
+  {n:"Austria",        f:"🇦🇹", p:0.80},
+  {n:"Belgium",        f:"🇧🇪", p:2.00},
+  {n:"Bosnia & Herz.", f:"🇧🇦", p:0.20},
+  {n:"Brazil",         f:"🇧🇷", p:10.0},
+  {n:"Canada",         f:"🇨🇦", p:0.50},
+  {n:"Cameroon",       f:"🇨🇲", p:0.20},
+  {n:"Cape Verde",     f:"🇨🇻", p:0.15},
+  {n:"Colombia",       f:"🇨🇴", p:1.50},
+  {n:"Croatia",        f:"🇭🇷", p:1.20},
+  {n:"Curaçao",        f:"🇨🇼", p:0.05},
+  {n:"Czechia",        f:"🇨🇿", p:0.40},
+  {n:"DR Congo",       f:"🇨🇩", p:0.20},
+  {n:"Ecuador",        f:"🇪🇨", p:0.40},
+  {n:"Egypt",          f:"🇪🇬", p:0.30},
+  {n:"England",        f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", p:8.00},
+  {n:"France",         f:"🇫🇷", p:13.0},
+  {n:"Germany",        f:"🇩🇪", p:7.50},
+  {n:"Haiti",          f:"🇭🇹", p:0.10},
+  {n:"Iran",           f:"🇮🇷", p:0.20},
+  {n:"Iraq",           f:"🇮🇶", p:0.15},
+  {n:"Ivory Coast",    f:"🇨🇮", p:0.50},
+  {n:"Japan",          f:"🇯🇵", p:1.50},
+  {n:"Jordan",         f:"🇯🇴", p:0.15},
+  {n:"Mexico",         f:"🇲🇽", p:0.80},
+  {n:"Morocco",        f:"🇲🇦", p:2.50},
+  {n:"Netherlands",    f:"🇳🇱", p:5.00},
+  {n:"New Zealand",    f:"🇳🇿", p:0.10},
+  {n:"Norway",         f:"🇳🇴", p:0.70},
+  {n:"Panama",         f:"🇵🇦", p:0.10},
+  {n:"Paraguay",       f:"🇵🇾", p:0.20},
+  {n:"Portugal",       f:"🇵🇹", p:7.00},
+  {n:"Qatar",          f:"🇶🇦", p:0.20},
+  {n:"Saudi Arabia",   f:"🇸🇦", p:0.30},
+  {n:"Scotland",       f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", p:0.30},
+  {n:"Senegal",        f:"🇸🇳", p:0.80},
+  {n:"South Africa",   f:"🇿🇦", p:0.20},
+  {n:"South Korea",    f:"🇰🇷", p:0.50},
+  {n:"Spain",          f:"🇪🇸", p:11.0},
+  {n:"Sweden",         f:"🇸🇪", p:0.60},
+  {n:"Switzerland",    f:"🇨🇭", p:1.00},
+  {n:"Tunisia",        f:"🇹🇳", p:0.20},
+  {n:"Türkiye",        f:"🇹🇷", p:0.80},
+  {n:"United States",  f:"🇺🇸", p:2.50},
+  {n:"Uruguay",        f:"🇺🇾", p:1.20},
+  {n:"Uzbekistan",     f:"🇺🇿", p:0.10},
+];
+
+const SEG_COLORS = [
+  "#c0392b","#2471a3","#1e8449","#d4ac0d",
+  "#7d3c98","#ca6f1e","#148f77","#5d6d7e"
+];
+
+// ── Seeded RNG (Mulberry32) — new seed every load ──
+const SEED = (Date.now() ^ (Math.random() * 0xFFFFFFFF | 0)) >>> 0;
+function mulberry32(s) {
+  return function() {
+    s |= 0; s = s + 0x6D2B79F5 | 0;
+    let t = Math.imul(s ^ s >>> 15, 1 | s);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(SEED);
+
+function seededShuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let players = [], assignment = {}, teamQueue = [], playerProbs = [], queueIdx = 0, spinning = false;
+
+// ── WHEEL SIZE: responsive ──
+const MOBILE = window.innerWidth <= 700;
+const WS = MOBILE ? 170 : 200; // display size px
+const WC = 400; // canvas resolution
+const CX = 200, CY = 200, R = 192;
+let wheelRotation = 0;
+
+// ── SETUP ──
+(function init() {
+  const g = document.getElementById('names-grid');
+  for (let i = 0; i < 8; i++) {
+    g.innerHTML += `<div class="name-field">
+      <label>Player ${i+1}</label>
+      <input id="pn${i}" type="text" placeholder="Name ${i+1}" autocomplete="off">
+    </div>`;
+  }
+  document.getElementById('seed-display').textContent = `Draw seed: ${SEED.toString(16).toUpperCase()}`;
+
+  // size the wheel canvas
+  const wc = document.getElementById('wheel-canvas');
+  wc.width = WC; wc.height = WC;
+  wc.style.width = WS + 'px';
+  wc.style.height = WS + 'px';
+  document.getElementById('wheel-wrap').style.width = WS + 'px';
+  document.getElementById('wheel-wrap').style.height = WS + 'px';
+  document.querySelector('.wheel-pointer').style.top = '-11px';
+  document.getElementById('spin-btn').style.width = WS + 'px';
+})();
+
+function startDraw() {
+  players = [];
+  for (let i = 0; i < 8; i++) {
+    const v = document.getElementById(`pn${i}`).value.trim();
+    players.push(v || `Player ${i+1}`);
+  }
+  playerProbs = new Array(8).fill(0);
+  assignment = {};
+  players.forEach(p => assignment[p] = []);
+
+  const slots = [];
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) slots.push(i);
+  const shuffled = seededShuffle(slots);
+  teamQueue = ALL_TEAMS.map((team, i) => ({ team, playerIdx: shuffled[i] }));
+
+  document.getElementById('seed-label').textContent = SEED.toString(16).toUpperCase();
+  buildPlayerCols();
+  drawWheel(-1);
+  showShowcase(0);
+
+  document.getElementById('pg-setup').classList.remove('active');
+  document.getElementById('pg-draw').classList.add('active');
+
+  // On mobile, scroll to top after layout
+  window.scrollTo(0, 0);
+}
+
+// ── PLAYER COLUMNS ──
+function buildPlayerCols() {
+  const cols = document.getElementById('players-cols');
+  // desktop: 8 cols; mobile CSS overrides to 2-col grid
+  cols.style.gridTemplateColumns = MOBILE ? '1fr 1fr' : `repeat(${players.length}, 1fr)`;
+  cols.innerHTML = players.map((p, i) => `
+    <div class="player-col" id="col-${i}">
+      <div class="col-name" style="color:${SEG_COLORS[i]}">${p}</div>
+      <div class="col-teams" id="teams-${i}"></div>
+      <div class="col-prob" id="prob-${i}">prob: <span>0.00%</span></div>
+      <div class="odds-bar"><div class="odds-bar-fill" id="bar-${i}" style="width:0%;background:${SEG_COLORS[i]}"></div></div>
+    </div>`).join('');
+}
+
+// ── SHOWCASE ──
+function showShowcase(idx) {
+  if (idx >= ALL_TEAMS.length) return;
+  const t = ALL_TEAMS[idx];
+  document.getElementById('sc-flag').textContent = t.f;
+  document.getElementById('sc-name').textContent = t.n;
+  document.getElementById('sc-odds').textContent = `Win prob: ${t.p.toFixed(2)}%`;
+  document.getElementById('prog-text').textContent = `Team ${idx+1} of 48`;
+  document.getElementById('prog-bar').style.width = `${(idx/48)*100}%`;
+  const next = ALL_TEAMS[idx+1];
+  document.getElementById('sc-next').textContent = next
+    ? `Next: ${next.f} ${next.n} (${next.p.toFixed(2)}%)`
+    : '⭐ Final team!';
+}
+
+// ── WHEEL ──
+const wctx = document.getElementById('wheel-canvas').getContext('2d');
+
+function drawWheel(highlightIdx) {
+  wctx.clearRect(0, 0, WC, WC);
+  const n = players.length;
+  const arc = (2 * Math.PI) / n;
+  players.forEach((p, i) => {
+    const s = wheelRotation + i * arc - Math.PI / 2;
+    const e = s + arc;
+    wctx.beginPath();
+    wctx.moveTo(CX, CY);
+    wctx.arc(CX, CY, R, s, e);
+    wctx.closePath();
+    wctx.fillStyle = i === highlightIdx ? lighten(SEG_COLORS[i]) : SEG_COLORS[i];
+    wctx.fill();
+    wctx.strokeStyle = 'rgba(0,0,0,.3)';
+    wctx.lineWidth = 2.5;
+    wctx.stroke();
+    // label
+    wctx.save();
+    wctx.translate(CX, CY);
+    wctx.rotate(s + arc / 2);
+    wctx.textAlign = 'right';
+    wctx.fillStyle = '#fff';
+    wctx.font = `600 ${n > 6 ? 20 : 24}px 'DM Sans',sans-serif`;
+    wctx.shadowColor = 'rgba(0,0,0,.6)';
+    wctx.shadowBlur = 4;
+    wctx.fillText(p, R - 14, 7);
+    wctx.restore();
+  });
+  // cap
+  wctx.beginPath(); wctx.arc(CX, CY, 22, 0, 2*Math.PI);
+  wctx.fillStyle = '#fff'; wctx.fill();
+  wctx.beginPath(); wctx.arc(CX, CY, 11, 0, 2*Math.PI);
+  wctx.fillStyle = '#1a1a1a'; wctx.fill();
+}
+
+function lighten(hex) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `rgb(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)})`;
+}
+
+// ── SPIN ──
+function handleSpin() {
+  if (spinning || queueIdx >= 48) return;
+  runSpin();
+}
+
+function runSpin() {
+  if (spinning || queueIdx >= 48) return;
+  spinning = true;
+  document.getElementById('spin-btn').disabled = true;
+
+  const { team, playerIdx } = teamQueue[queueIdx];
+  const n = players.length;
+  const arc = (2 * Math.PI) / n;
+
+  // Pointer is at top of canvas (angle = -π/2 in canvas space).
+  // Segment i starts at: wheelRotation + i*arc - π/2
+  // Pointer hits local wheel angle = 0 - wheelRotation (mod 2π), normalised to [0, 2π).
+  // Segment i occupies local angles [i*arc, (i+1)*arc).
+  // We want local angle under pointer = playerIdx*arc + jitter.
+  // => 0 - finalWheelRotation ≡ playerIdx*arc + jitter  (mod 2π)
+  // => finalWheelRotation ≡ -(playerIdx*arc + jitter)   (mod 2π)
+
+  const jitter = (0.15 + Math.random() * 0.70) * arc;
+  const targetLocal = playerIdx * arc + jitter;
+  let base = ((-targetLocal) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI);
+  // ensure we spin forward at least 7 full rotations from current position
+  const minFwd = wheelRotation + 7 * 2 * Math.PI;
+  while (base < minFwd) base += 2 * Math.PI;
+  // add 0-3 more random full rotations for variation
+  base += Math.floor(Math.random() * 4) * 2 * Math.PI;
+
+  const totalDelta = base - wheelRotation;
+  const duration = 3400 + Math.random() * 700;
+  const t0 = performance.now();
+  const r0 = wheelRotation;
+
+  function ease(t) { return 1 - Math.pow(1 - t, 4); }
+
+  function frame(now) {
+    const t = Math.min((now - t0) / duration, 1);
+    wheelRotation = r0 + totalDelta * ease(t);
+    drawWheel(-1);
+    if (t < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      wheelRotation = base;
+      drawWheel(playerIdx);
+      document.getElementById('landing-flash').classList.add('go');
+      setTimeout(() => document.getElementById('landing-flash').classList.remove('go'), 350);
+      awardTeam(teamQueue[queueIdx]);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ── AWARD ──
+function awardTeam({ team, playerIdx }) {
+  const pname = players[playerIdx];
+  assignment[pname].push(team);
+  playerProbs[playerIdx] += team.p;
+
+  const el = document.createElement('div');
+  el.className = 'col-team';
+  el.innerHTML = `<span class="col-team-flag">${team.f}</span><span class="col-team-name">${team.n}</span>`;
+  document.getElementById(`teams-${playerIdx}`).appendChild(el);
+
+  const prob = playerProbs[playerIdx];
+  document.getElementById(`prob-${playerIdx}`).innerHTML = `prob: <span>${prob.toFixed(2)}%</span>`;
+  document.getElementById(`bar-${playerIdx}`).style.width = `${Math.min(100,(prob/55)*100)}%`;
+
+  const col = document.getElementById(`col-${playerIdx}`);
+  col.classList.add('winner');
+  setTimeout(() => col.classList.remove('winner'), 600);
+
+  // On mobile scroll new team chip into view
+  if (MOBILE) setTimeout(() => el.scrollIntoView({behavior:'smooth',block:'nearest'}), 200);
+
+  queueIdx++;
+  spinning = false;
+
+  if (queueIdx >= 48) { setTimeout(showDone, 900); return; }
+
+  showShowcase(queueIdx);
+  document.getElementById('prog-bar').style.width = `${(queueIdx/48)*100}%`;
+  document.getElementById('spin-btn').disabled = false;
+  if (document.getElementById('auto-spin').checked) setTimeout(runSpin, 750);
+}
+
+// ── DONE ──
+function showDone() {
+  fireConfetti();
+  document.getElementById('results-grid').innerHTML = players.map((p, i) => `
+    <div class="result-card">
+      <div class="result-card-name" style="color:${SEG_COLORS[i]}">${p}</div>
+      ${assignment[p].map(t => `<div class="result-team"><span>${t.f}</span><span>${t.n}</span></div>`).join('')}
+      <div class="result-odds">Win prob: ${playerProbs[i].toFixed(2)}%</div>
+    </div>`).join('');
+  setTimeout(() => {
+    document.getElementById('pg-draw').classList.remove('active');
+    document.getElementById('pg-done').classList.add('active');
+    window.scrollTo(0, 0);
+  }, 1200);
+}
+
+// ── CONFETTI ──
+const ccv = document.getElementById('confetti');
+const cctx = ccv.getContext('2d');
+let pieces = [], confRunning = false;
+function fireConfetti() {
+  ccv.width = innerWidth; ccv.height = innerHeight;
+  const cols = ['#f2c438','#075c30','#fff','#0d8a48','#a8840a','#c0392b','#2471a3'];
+  for (let i = 0; i < 150; i++) pieces.push({
+    x:Math.random()*ccv.width, y:-10,
+    r:Math.random()*5+3, d:Math.random()*4+2,
+    c:cols[~~(Math.random()*cols.length)],
+    tilt:Math.random()*10-5, ta:0, ts:Math.random()*.08+.04, op:1
+  });
+  if (!confRunning) { confRunning=true; animConf(); }
+}
+function animConf() {
+  cctx.clearRect(0,0,ccv.width,ccv.height);
+  pieces.forEach(p => {
+    p.ta+=p.ts; p.y+=p.d; p.x+=Math.sin(p.ta)*2; p.op-=.006;
+    cctx.save(); cctx.globalAlpha=Math.max(0,p.op); cctx.fillStyle=p.c;
+    cctx.beginPath(); cctx.ellipse(p.x,p.y,p.r,p.r*.4,p.tilt,0,2*Math.PI);
+    cctx.fill(); cctx.restore();
+  });
+  pieces = pieces.filter(p => p.op>0 && p.y<ccv.height+20);
+  if (pieces.length) requestAnimationFrame(animConf);
+  else confRunning = false;
+}
+</script>
+</body>
+</html>
