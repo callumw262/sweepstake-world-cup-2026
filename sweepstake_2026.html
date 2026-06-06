@@ -84,6 +84,25 @@ body::before{
 .btn-gold:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold2)}
 
 /* ══════════════════════════════
+   PHASE INTERLUDE  [NEW]
+══════════════════════════════ */
+#pg-interlude{
+  min-height:100vh;min-height:100dvh;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.5rem;padding:2rem;text-align:center;
+  background:radial-gradient(ellipse at center,#0a5c30 0%,#043d20 70%);
+  position:relative;z-index:1;
+}
+#pg-interlude.active{display:flex}
+.interlude-badge{display:inline-block;background:var(--gold);color:var(--g1);font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 18px;border-radius:99px}
+.interlude-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,14vw,7rem);color:var(--gold);line-height:.88;letter-spacing:3px;text-shadow:4px 4px 0 rgba(0,0,0,.4)}
+.interlude-sub{color:rgba(255,255,255,.75);font-size:1rem;max-width:440px;line-height:1.6}
+.elite-teams-preview{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
+.elite-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500}
+.elite-chip.eng{background:rgba(192,57,43,.3);border-color:rgba(192,57,43,.6)}
+.countdown{font-family:'Bebas Neue',sans-serif;font-size:6rem;color:var(--gold);line-height:1;text-shadow:3px 3px 0 rgba(0,0,0,.4)}
+
+/* ══════════════════════════════
    DRAW PAGE — DESKTOP (side by side)
 ══════════════════════════════ */
 #pg-draw{display:none}
@@ -110,11 +129,22 @@ body::before{
   text-align:center;background:rgba(255,255,255,.07);
   border:1px solid rgba(255,255,255,.12);border-radius:14px;
   padding:.85rem 1rem;width:100%;
+  transition:border-color .3s,background .3s;
 }
+/* elite glow on showcase [NEW] */
+.team-showcase.elite{border-color:var(--gold);background:rgba(242,196,56,.08)}
+
 .showcase-flag{font-size:2.8rem;line-height:1;display:block;margin-bottom:.25rem}
 .showcase-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;letter-spacing:1px;line-height:1}
 .showcase-odds{font-size:.7rem;color:var(--gold);margin-top:.3rem;font-weight:600}
 .showcase-next{font-size:.64rem;color:rgba(255,255,255,.28);margin-top:.2rem}
+
+/* phase badges [NEW] */
+.phase-badges{display:flex;gap:6px;justify-content:center}
+.phase-badge{font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:1.5px;padding:3px 12px;border-radius:99px}
+.phase-badge.p1{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+.phase-badge.p2{background:var(--gold);color:var(--g1);opacity:.35}
+.phase-badge.p2.active-phase{opacity:1}
 
 .wheel-wrap{position:relative;flex-shrink:0}
 .wheel-pointer{
@@ -141,6 +171,8 @@ body::before{
 }
 .spin-btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold2)}
 .spin-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--gold2)}
+/* elite spin button [NEW] */
+.spin-btn.elite-btn{background:linear-gradient(135deg,var(--gold),#ffaa00);font-size:1.1rem}
 
 .auto-row{display:flex;align-items:center;gap:7px;font-size:.7rem;color:rgba(255,255,255,.4);width:100%}
 .auto-row input[type=checkbox]{accent-color:var(--gold);width:14px;height:14px;cursor:pointer;flex-shrink:0}
@@ -156,7 +188,10 @@ body::before{
   display:flex;flex-direction:column;
 }
 .player-col.winner{border-color:var(--gold);background:rgba(242,196,56,.07);animation:wpulse .5s ease}
+/* elite winner pulse [NEW] */
+.player-col.elite-winner{border-color:var(--gold);background:rgba(242,196,56,.13);animation:wpulse-big .6s ease}
 @keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(242,196,56,.6)}100%{box-shadow:0 0 0 12px rgba(242,196,56,0)}}
+@keyframes wpulse-big{0%{box-shadow:0 0 0 0 rgba(242,196,56,.9)}100%{box-shadow:0 0 0 22px rgba(242,196,56,0)}}
 .col-name{font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:1px;text-align:center;margin-bottom:2px;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:2px;flex-shrink:0}
 .col-teams{flex:1;display:flex;flex-direction:column;gap:2px;overflow:hidden}
 .col-team{
@@ -165,6 +200,8 @@ body::before{
   animation:tdrop .35s cubic-bezier(.23,1,.32,1);
   white-space:nowrap;overflow:hidden;
 }
+/* elite team chip [NEW] */
+.col-team.elite-team{background:rgba(242,196,56,.2);border:1px solid rgba(242,196,56,.4)}
 @keyframes tdrop{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}
 .col-team-flag{font-size:11px;flex-shrink:0}
 .col-team-name{overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.85);flex:1}
@@ -200,21 +237,35 @@ body::before{
 
   .draw-right{
     flex:1;padding:.6rem;overflow:visible;
-    /* let it scroll naturally */
   }
   .players-cols{
-    /* 2x4 grid on mobile, fixed height rows */
     grid-template-columns:1fr 1fr !important;
     overflow:visible;
   }
   .player-col{
-    /* fixed height so all 6 teams fit */
     min-height:160px;
     overflow:hidden;
   }
   .col-team{font-size:9.5px}
   .col-name{font-size:.75rem}
 }
+
+/* ══════════════════════════════
+   ENGLAND OVERLAY  [NEW]
+══════════════════════════════ */
+#england-overlay{
+  position:fixed;inset:0;z-index:50;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(0,0,40,.88);backdrop-filter:blur(5px);
+  text-align:center;gap:1rem;cursor:pointer;
+}
+#england-overlay.show{display:flex;animation:eng-in .3s ease}
+@keyframes eng-in{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.eng-flag-big{font-size:6rem;animation:eng-bounce .55s infinite alternate ease-in-out}
+@keyframes eng-bounce{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.15) rotate(3deg)}}
+.eng-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,10vw,5.5rem);color:#fff;letter-spacing:3px;text-shadow:0 0 30px rgba(207,14,23,.8),2px 2px 0 rgba(0,0,100,.5)}
+.eng-sub{font-size:1.05rem;color:rgba(255,255,255,.8);letter-spacing:.05em}
+.eng-dismiss{font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.5rem}
 
 /* ══════════════════════════════
    DONE PAGE
@@ -244,6 +295,8 @@ body::before{
   margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:3px;
 }
 .result-team{font-size:11px;color:rgba(255,255,255,.8);display:flex;gap:5px;padding:1px 0}
+/* elite result highlight [NEW] */
+.result-team.elite-result{color:var(--gold);font-weight:600}
 .result-odds{font-size:10px;color:rgba(255,255,255,.35);padding-top:4px;border-top:1px solid rgba(255,255,255,.07);margin-top:3px}
 .btn-ghost2{
   background:transparent;border:1px solid rgba(255,255,255,.25);
@@ -253,11 +306,19 @@ body::before{
 }
 .btn-ghost2:active{color:#fff;border-color:rgba(255,255,255,.5)}
 
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 </style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
+
+<!-- England overlay [NEW] -->
+<div id="england-overlay" onclick="dismissEngland()">
+  <div class="eng-flag-big">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+  <div class="eng-title">IT'S COMING HOME!</div>
+  <div class="eng-sub">⚽ England are in the draw! ⚽</div>
+  <div class="eng-dismiss">Tap anywhere to continue</div>
+</div>
 
 <!-- ══ SETUP ══ -->
 <div class="page active" id="pg-setup">
@@ -271,16 +332,31 @@ body::before{
   <button class="btn-gold" onclick="startDraw()">Start the Draw 🎲</button>
 </div>
 
+<!-- ══ PHASE INTERLUDE [NEW] ══ -->
+<div class="page" id="pg-interlude">
+  <div class="interlude-badge">Phase 2 Begins</div>
+  <div class="interlude-title">The Elite<br>Draw</div>
+  <div class="interlude-sub">Phase 1 complete! Now each player draws one of the <strong style="color:var(--gold)">8 top-ranked teams</strong> — one guaranteed per player.</div>
+  <div class="elite-teams-preview" id="elite-preview"></div>
+  <div class="countdown" id="countdown">3</div>
+</div>
+
 <!-- ══ DRAW ══ -->
 <div class="page" id="pg-draw">
 
   <div class="draw-left">
     <!-- progress: spans full width on mobile -->
-    <div class="mob-full progress-info"><span id="prog-text">Team 1 of 48</span></div>
+    <div class="mob-full progress-info"><span id="prog-text">Team 1 of 40</span></div>
     <div class="mob-full progress-bar-wrap"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
 
+    <!-- phase badges [NEW] -->
+    <div class="mob-full phase-badges">
+      <div class="phase-badge p1" id="pbadge1">Phase 1: 40 Teams</div>
+      <div class="phase-badge p2" id="pbadge2">Phase 2: Elite 8</div>
+    </div>
+
     <!-- team showcase -->
-    <div class="team-showcase">
+    <div class="team-showcase" id="team-showcase">
       <span class="showcase-flag" id="sc-flag">🌍</span>
       <div class="showcase-name" id="sc-name">Ready</div>
       <div class="showcase-odds" id="sc-odds"></div>
@@ -304,7 +380,7 @@ body::before{
   </div>
 
   <div class="draw-right">
-    <div class="cols-header">Player draws</div>
+    <div class="cols-header" id="cols-header">Phase 1 — Rest of World</div>
     <div class="players-cols" id="players-cols"></div>
   </div>
 </div>
@@ -318,14 +394,25 @@ body::before{
 </div>
 
 <script>
-const ALL_TEAMS = [
+// ── TOP 8 ELITE TEAMS (alphabetical) ──
+const ELITE_TEAMS = [
+  {n:"Argentina",   f:"🇦🇷", p:12.5, elite:true},
+  {n:"Brazil",      f:"🇧🇷", p:10.0, elite:true},
+  {n:"England",     f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", p:8.00, elite:true},
+  {n:"France",      f:"🇫🇷", p:13.0, elite:true},
+  {n:"Germany",     f:"🇩🇪", p:7.50, elite:true},
+  {n:"Netherlands", f:"🇳🇱", p:5.00, elite:true},
+  {n:"Portugal",    f:"🇵🇹", p:7.00, elite:true},
+  {n:"Spain",       f:"🇪🇸", p:11.0, elite:true},
+];
+
+// ── REST OF WORLD (40 teams, alphabetical) ──
+const REST_TEAMS = [
   {n:"Algeria",        f:"🇩🇿", p:0.30},
-  {n:"Argentina",      f:"🇦🇷", p:12.5},
   {n:"Australia",      f:"🇦🇺", p:0.50},
   {n:"Austria",        f:"🇦🇹", p:0.80},
   {n:"Belgium",        f:"🇧🇪", p:2.00},
   {n:"Bosnia & Herz.", f:"🇧🇦", p:0.20},
-  {n:"Brazil",         f:"🇧🇷", p:10.0},
   {n:"Canada",         f:"🇨🇦", p:0.50},
   {n:"Cameroon",       f:"🇨🇲", p:0.20},
   {n:"Cape Verde",     f:"🇨🇻", p:0.15},
@@ -336,9 +423,6 @@ const ALL_TEAMS = [
   {n:"DR Congo",       f:"🇨🇩", p:0.20},
   {n:"Ecuador",        f:"🇪🇨", p:0.40},
   {n:"Egypt",          f:"🇪🇬", p:0.30},
-  {n:"England",        f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", p:8.00},
-  {n:"France",         f:"🇫🇷", p:13.0},
-  {n:"Germany",        f:"🇩🇪", p:7.50},
   {n:"Haiti",          f:"🇭🇹", p:0.10},
   {n:"Iran",           f:"🇮🇷", p:0.20},
   {n:"Iraq",           f:"🇮🇶", p:0.15},
@@ -347,19 +431,16 @@ const ALL_TEAMS = [
   {n:"Jordan",         f:"🇯🇴", p:0.15},
   {n:"Mexico",         f:"🇲🇽", p:0.80},
   {n:"Morocco",        f:"🇲🇦", p:2.50},
-  {n:"Netherlands",    f:"🇳🇱", p:5.00},
   {n:"New Zealand",    f:"🇳🇿", p:0.10},
   {n:"Norway",         f:"🇳🇴", p:0.70},
   {n:"Panama",         f:"🇵🇦", p:0.10},
   {n:"Paraguay",       f:"🇵🇾", p:0.20},
-  {n:"Portugal",       f:"🇵🇹", p:7.00},
   {n:"Qatar",          f:"🇶🇦", p:0.20},
   {n:"Saudi Arabia",   f:"🇸🇦", p:0.30},
   {n:"Scotland",       f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", p:0.30},
   {n:"Senegal",        f:"🇸🇳", p:0.80},
   {n:"South Africa",   f:"🇿🇦", p:0.20},
   {n:"South Korea",    f:"🇰🇷", p:0.50},
-  {n:"Spain",          f:"🇪🇸", p:11.0},
   {n:"Sweden",         f:"🇸🇪", p:0.60},
   {n:"Switzerland",    f:"🇨🇭", p:1.00},
   {n:"Tunisia",        f:"🇹🇳", p:0.20},
@@ -395,12 +476,14 @@ function seededShuffle(arr) {
   return a;
 }
 
-let players = [], assignment = {}, teamQueue = [], playerProbs = [], queueIdx = 0, spinning = false;
+let players = [], assignment = {}, playerProbs = [], spinning = false;
+let phase = 1, queueIdx = 0;
+let phase1Queue = [], phase2Queue = [];
 
 // ── WHEEL SIZE: responsive ──
 const MOBILE = window.innerWidth <= 700;
-const WS = MOBILE ? 170 : 200; // display size px
-const WC = 400; // canvas resolution
+const WS = MOBILE ? 170 : 200;
+const WC = 400;
 const CX = 200, CY = 200, R = 192;
 let wheelRotation = 0;
 
@@ -424,6 +507,12 @@ let wheelRotation = 0;
   document.getElementById('wheel-wrap').style.height = WS + 'px';
   document.querySelector('.wheel-pointer').style.top = '-11px';
   document.getElementById('spin-btn').style.width = WS + 'px';
+
+  // Elite preview for interlude
+  const ep = document.getElementById('elite-preview');
+  ep.innerHTML = ELITE_TEAMS.map(t =>
+    `<div class="elite-chip${t.n==='England'?' eng':''}">${t.f} ${t.n} <span style="opacity:.55;font-size:11px">${t.p}%</span></div>`
+  ).join('');
 })();
 
 function startDraw() {
@@ -436,10 +525,18 @@ function startDraw() {
   assignment = {};
   players.forEach(p => assignment[p] = []);
 
-  const slots = [];
-  for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) slots.push(i);
-  const shuffled = seededShuffle(slots);
-  teamQueue = ALL_TEAMS.map((team, i) => ({ team, playerIdx: shuffled[i] }));
+  // Phase 1: 40 rest-of-world teams, each player gets exactly 5
+  const slots1 = [];
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 5; j++) slots1.push(i);
+  const shuffled1 = seededShuffle(slots1);
+  phase1Queue = REST_TEAMS.map((team, i) => ({ team, playerIdx: shuffled1[i] }));
+
+  // Phase 2: 8 elite teams, shuffled player order so it's not predictable
+  const playerOrder = seededShuffle([0,1,2,3,4,5,6,7]);
+  phase2Queue = ELITE_TEAMS.map((team, i) => ({ team, playerIdx: playerOrder[i] }));
+
+  phase = 1;
+  queueIdx = 0;
 
   document.getElementById('seed-label').textContent = SEED.toString(16).toUpperCase();
   buildPlayerCols();
@@ -448,15 +545,12 @@ function startDraw() {
 
   document.getElementById('pg-setup').classList.remove('active');
   document.getElementById('pg-draw').classList.add('active');
-
-  // On mobile, scroll to top after layout
   window.scrollTo(0, 0);
 }
 
-// ── PLAYER COLUMNS ──
+// ── PLAYER COLUMNS ── (unchanged)
 function buildPlayerCols() {
   const cols = document.getElementById('players-cols');
-  // desktop: 8 cols; mobile CSS overrides to 2-col grid
   cols.style.gridTemplateColumns = MOBILE ? '1fr 1fr' : `repeat(${players.length}, 1fr)`;
   cols.innerHTML = players.map((p, i) => `
     <div class="player-col" id="col-${i}">
@@ -469,20 +563,51 @@ function buildPlayerCols() {
 
 // ── SHOWCASE ──
 function showShowcase(idx) {
-  if (idx >= ALL_TEAMS.length) return;
-  const t = ALL_TEAMS[idx];
+  const queue = phase === 1 ? phase1Queue : phase2Queue;
+  if (idx >= queue.length) return;
+  const t = queue[idx].team;
+
+  // Elite glow on showcase box
+  document.getElementById('team-showcase').classList.toggle('elite', phase === 2);
+
   document.getElementById('sc-flag').textContent = t.f;
   document.getElementById('sc-name').textContent = t.n;
   document.getElementById('sc-odds').textContent = `Win prob: ${t.p.toFixed(2)}%`;
-  document.getElementById('prog-text').textContent = `Team ${idx+1} of 48`;
-  document.getElementById('prog-bar').style.width = `${(idx/48)*100}%`;
-  const next = ALL_TEAMS[idx+1];
+
+  if (phase === 1) {
+    document.getElementById('prog-text').textContent = `Phase 1 — Team ${idx+1} of 40`;
+    document.getElementById('prog-bar').style.width = `${(idx/40)*50}%`;
+  } else {
+    document.getElementById('prog-text').textContent = `Elite Draw — Team ${idx+1} of 8`;
+    document.getElementById('prog-bar').style.width = `${50 + (idx/8)*50}%`;
+  }
+
+  const next = queue[idx+1];
   document.getElementById('sc-next').textContent = next
-    ? `Next: ${next.f} ${next.n} (${next.p.toFixed(2)}%)`
-    : '⭐ Final team!';
+    ? `Next: ${next.team.f} ${next.team.n} (${next.team.p.toFixed(2)}%)`
+    : phase === 1 ? '⭐ Last Phase 1 team!' : '🏆 Final team!';
+
+  // Phase badges
+  document.getElementById('pbadge1').style.opacity = phase === 1 ? '1' : '.4';
+  document.getElementById('pbadge2').classList.toggle('active-phase', phase === 2);
+
+  // Spin button style
+  const sb = document.getElementById('spin-btn');
+  if (phase === 2) {
+    sb.classList.add('elite-btn');
+    sb.textContent = '⭐ Draw Elite Team';
+  } else {
+    sb.classList.remove('elite-btn');
+    sb.textContent = 'Spin the Wheel';
+  }
+
+  // Cols header
+  document.getElementById('cols-header').textContent = phase === 2
+    ? '⭐ Phase 2 — Elite Draw'
+    : 'Phase 1 — Rest of World';
 }
 
-// ── WHEEL ──
+// ── WHEEL ── (unchanged logic from original)
 const wctx = document.getElementById('wheel-canvas').getContext('2d');
 
 function drawWheel(highlightIdx) {
@@ -501,7 +626,6 @@ function drawWheel(highlightIdx) {
     wctx.strokeStyle = 'rgba(0,0,0,.3)';
     wctx.lineWidth = 2.5;
     wctx.stroke();
-    // label
     wctx.save();
     wctx.translate(CX, CY);
     wctx.rotate(s + arc / 2);
@@ -513,7 +637,6 @@ function drawWheel(highlightIdx) {
     wctx.fillText(p, R - 14, 7);
     wctx.restore();
   });
-  // cap
   wctx.beginPath(); wctx.arc(CX, CY, 22, 0, 2*Math.PI);
   wctx.fillStyle = '#fff'; wctx.fill();
   wctx.beginPath(); wctx.arc(CX, CY, 11, 0, 2*Math.PI);
@@ -525,40 +648,37 @@ function lighten(hex) {
   return `rgb(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)})`;
 }
 
-// ── SPIN ──
+// ── SPIN ── (unchanged logic from original)
 function handleSpin() {
-  if (spinning || queueIdx >= 48) return;
+  if (spinning) return;
+  const queue = phase === 1 ? phase1Queue : phase2Queue;
+  if (queueIdx >= queue.length) return;
   runSpin();
 }
 
 function runSpin() {
-  if (spinning || queueIdx >= 48) return;
+  if (spinning) return;
+  const queue = phase === 1 ? phase1Queue : phase2Queue;
+  if (queueIdx >= queue.length) return;
   spinning = true;
   document.getElementById('spin-btn').disabled = true;
 
-  const { team, playerIdx } = teamQueue[queueIdx];
+  const { team, playerIdx } = queue[queueIdx];
   const n = players.length;
   const arc = (2 * Math.PI) / n;
-
-  // Pointer is at top of canvas (angle = -π/2 in canvas space).
-  // Segment i starts at: wheelRotation + i*arc - π/2
-  // Pointer hits local wheel angle = 0 - wheelRotation (mod 2π), normalised to [0, 2π).
-  // Segment i occupies local angles [i*arc, (i+1)*arc).
-  // We want local angle under pointer = playerIdx*arc + jitter.
-  // => 0 - finalWheelRotation ≡ playerIdx*arc + jitter  (mod 2π)
-  // => finalWheelRotation ≡ -(playerIdx*arc + jitter)   (mod 2π)
 
   const jitter = (0.15 + Math.random() * 0.70) * arc;
   const targetLocal = playerIdx * arc + jitter;
   let base = ((-targetLocal) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI);
-  // ensure we spin forward at least 7 full rotations from current position
   const minFwd = wheelRotation + 7 * 2 * Math.PI;
   while (base < minFwd) base += 2 * Math.PI;
-  // add 0-3 more random full rotations for variation
   base += Math.floor(Math.random() * 4) * 2 * Math.PI;
 
   const totalDelta = base - wheelRotation;
-  const duration = 3400 + Math.random() * 700;
+  // Elite spins are slightly slower and longer for drama
+  const duration = phase === 2
+    ? 4200 + Math.random() * 800
+    : 3400 + Math.random() * 700;
   const t0 = performance.now();
   const r0 = wheelRotation;
 
@@ -575,7 +695,7 @@ function runSpin() {
       drawWheel(playerIdx);
       document.getElementById('landing-flash').classList.add('go');
       setTimeout(() => document.getElementById('landing-flash').classList.remove('go'), 350);
-      awardTeam(teamQueue[queueIdx]);
+      awardTeam(queue[queueIdx]);
     }
   }
   requestAnimationFrame(frame);
@@ -588,7 +708,7 @@ function awardTeam({ team, playerIdx }) {
   playerProbs[playerIdx] += team.p;
 
   const el = document.createElement('div');
-  el.className = 'col-team';
+  el.className = 'col-team' + (team.elite ? ' elite-team' : '');
   el.innerHTML = `<span class="col-team-flag">${team.f}</span><span class="col-team-name">${team.n}</span>`;
   document.getElementById(`teams-${playerIdx}`).appendChild(el);
 
@@ -597,21 +717,76 @@ function awardTeam({ team, playerIdx }) {
   document.getElementById(`bar-${playerIdx}`).style.width = `${Math.min(100,(prob/55)*100)}%`;
 
   const col = document.getElementById(`col-${playerIdx}`);
-  col.classList.add('winner');
-  setTimeout(() => col.classList.remove('winner'), 600);
+  col.classList.add(team.elite ? 'elite-winner' : 'winner');
+  setTimeout(() => col.classList.remove('elite-winner', 'winner'), 700);
 
-  // On mobile scroll new team chip into view
   if (MOBILE) setTimeout(() => el.scrollIntoView({behavior:'smooth',block:'nearest'}), 200);
+
+  // England special moment — pause and show overlay
+  if (team.n === 'England') {
+    queueIdx++;
+    spinning = false;
+    setTimeout(showEngland, 500);
+    return; // dismissEngland() will call afterAward()
+  }
 
   queueIdx++;
   spinning = false;
+  afterAward();
+}
 
-  if (queueIdx >= 48) { setTimeout(showDone, 900); return; }
-
+// ── AFTER AWARD ──
+function afterAward() {
+  if (phase === 1 && queueIdx >= 40) {
+    setTimeout(showInterlude, 600);
+    return;
+  }
+  if (phase === 2 && queueIdx >= 8) {
+    setTimeout(showDone, 900);
+    return;
+  }
   showShowcase(queueIdx);
-  document.getElementById('prog-bar').style.width = `${(queueIdx/48)*100}%`;
   document.getElementById('spin-btn').disabled = false;
   if (document.getElementById('auto-spin').checked) setTimeout(runSpin, 750);
+}
+
+// ── ENGLAND OVERLAY ──
+function showEngland() {
+  document.getElementById('england-overlay').classList.add('show');
+  fireEnglandConfetti();
+}
+function dismissEngland() {
+  document.getElementById('england-overlay').classList.remove('show');
+  afterAward();
+}
+
+// ── PHASE INTERLUDE ──
+function showInterlude() {
+  document.getElementById('pg-draw').classList.remove('active');
+  document.getElementById('pg-interlude').classList.add('active');
+  let n = 3;
+  document.getElementById('countdown').textContent = n;
+  const iv = setInterval(() => {
+    n--;
+    if (n > 0) {
+      document.getElementById('countdown').textContent = n;
+    } else {
+      clearInterval(iv);
+      document.getElementById('countdown').textContent = '⭐';
+      setTimeout(startPhase2, 900);
+    }
+  }, 1000);
+}
+
+function startPhase2() {
+  phase = 2;
+  queueIdx = 0;
+  document.getElementById('pg-interlude').classList.remove('active');
+  document.getElementById('pg-draw').classList.add('active');
+  showShowcase(0);
+  document.getElementById('spin-btn').disabled = false;
+  window.scrollTo(0, 0);
+  if (document.getElementById('auto-spin').checked) setTimeout(runSpin, 600);
 }
 
 // ── DONE ──
@@ -620,7 +795,7 @@ function showDone() {
   document.getElementById('results-grid').innerHTML = players.map((p, i) => `
     <div class="result-card">
       <div class="result-card-name" style="color:${SEG_COLORS[i]}">${p}</div>
-      ${assignment[p].map(t => `<div class="result-team"><span>${t.f}</span><span>${t.n}</span></div>`).join('')}
+      ${assignment[p].map(t => `<div class="result-team${t.elite?' elite-result':''}"><span>${t.f}</span><span>${t.n}</span></div>`).join('')}
       <div class="result-odds">Win prob: ${playerProbs[i].toFixed(2)}%</div>
     </div>`).join('');
   setTimeout(() => {
@@ -630,14 +805,14 @@ function showDone() {
   }, 1200);
 }
 
-// ── CONFETTI ──
+// ── CONFETTI ── (extended to support England colours)
 const ccv = document.getElementById('confetti');
 const cctx = ccv.getContext('2d');
 let pieces = [], confRunning = false;
-function fireConfetti() {
+
+function spawnConfetti(cols, count) {
   ccv.width = innerWidth; ccv.height = innerHeight;
-  const cols = ['#f2c438','#075c30','#fff','#0d8a48','#a8840a','#c0392b','#2471a3'];
-  for (let i = 0; i < 150; i++) pieces.push({
+  for (let i = 0; i < count; i++) pieces.push({
     x:Math.random()*ccv.width, y:-10,
     r:Math.random()*5+3, d:Math.random()*4+2,
     c:cols[~~(Math.random()*cols.length)],
@@ -645,10 +820,20 @@ function fireConfetti() {
   });
   if (!confRunning) { confRunning=true; animConf(); }
 }
+
+function fireConfetti() {
+  spawnConfetti(['#f2c438','#075c30','#fff','#0d8a48','#a8840a','#c0392b','#2471a3'], 150);
+}
+
+function fireEnglandConfetti() {
+  // St George's cross: red, white + a touch of deep blue
+  spawnConfetti(['#cf0e17','#ffffff','#cf0e17','#ffffff','#00247d'], 220);
+}
+
 function animConf() {
   cctx.clearRect(0,0,ccv.width,ccv.height);
   pieces.forEach(p => {
-    p.ta+=p.ts; p.y+=p.d; p.x+=Math.sin(p.ta)*2; p.op-=.006;
+    p.ta+=p.ts; p.y+=p.d; p.x+=Math.sin(p.ta)*2; p.op-=.005;
     cctx.save(); cctx.globalAlpha=Math.max(0,p.op); cctx.fillStyle=p.c;
     cctx.beginPath(); cctx.ellipse(p.x,p.y,p.r,p.r*.4,p.tilt,0,2*Math.PI);
     cctx.fill(); cctx.restore();
